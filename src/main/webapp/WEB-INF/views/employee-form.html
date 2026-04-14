@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm nhân viên</title>
+    <style>
+        .error { color: red; font-size: 13px; }
+        .form-group { margin-bottom: 16px; }
+        input { padding: 6px; width: 250px; }
+    </style>
+</head>
+<body>
+<h2>Form Thêm Nhân Viên</h2>
+
+<form th:action="@{/hr/add-employee}" th:object="${employee}" method="post">
+
+    <!-- Trường Email -->
+    <div class="form-group">
+        <label>Email:</label><br/>
+        <input type="text" th:field="*{email}" placeholder="Nhập email"/>
+        <!-- Hiển thị lỗi email màu đỏ -->
+        <div class="error"
+             th:if="${#fields.hasErrors('email')}"
+             th:errors="*{email}">
+        </div>
+    </div>
+
+    <!-- Trường Tuổi -->
+    <div class="form-group">
+        <label>Tuổi (18 - 60):</label><br/>
+        <input type="number" th:field="*{age}" placeholder="Nhập tuổi"/>
+        <!-- Hiển thị lỗi tuổi màu đỏ -->
+        <div class="error"
+             th:if="${#fields.hasErrors('age')}"
+             th:errors="*{age}">
+        </div>
+    </div>
+
+    <button type="submit">Thêm nhân viên</button>
+</form>
+</body>
+</html>
